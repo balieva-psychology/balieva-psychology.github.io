@@ -134,7 +134,7 @@ button {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 8px;
   margin-top: 36px;
 }
 
@@ -297,7 +297,7 @@ button {
   .hero-actions {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
     margin-top: 22px;
   }
 
@@ -935,7 +935,7 @@ body:has(.flow-dialog[open]) {
   padding: 18px 36px 26px;
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .flow-actions .button {
@@ -1063,7 +1063,7 @@ body:has(.flow-dialog[open]) {
   border-left: 2px solid var(--color-accent-dark);
   padding: 8px 12px;
 }
-.flow-dialog:has(.booking-form) {
+.flow-dialog:has(.booking-form), .flow-dialog:has(.telegram-booking-form) {
   width: min(620px, 94vw);
 }
 @media (max-width: 760px) {
@@ -1415,6 +1415,9 @@ body:has(.flow-dialog[open]) {
   min-height: 58px;
   cursor: pointer;
 }
+.start-card .button + .button {
+  margin-top: -10px;
+}
 .start-card .button:hover {
   background: var(--color-white);
   color: var(--color-text);
@@ -1436,9 +1439,13 @@ body:has(.flow-dialog[open]) {
     min-height: 0;
   }
   .start-card .button {
-    margin-top: 12px;
+    margin-top: 4px;
     padding-inline: 16px;
   }
+}
+
+@media (max-width: 760px) {
+  .start-card .button + .button { margin-top: -8px; }
 }
 
 /* Approach — running line */
@@ -1467,7 +1474,11 @@ body:has(.flow-dialog[open]) {
 }
 .about-marquee__track i {
   font-style: normal;
-  font-size: 0.5em;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  transform: rotate(45deg);
 }
 .about-marquee:hover .about-marquee__track {
   animation-play-state: paused;
@@ -1975,7 +1986,7 @@ html[lang="uk"] .practice-methods .section-kicker span {
 .philosophy-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px;
   margin-top: 8px;
 }
 .philosophy-actions .button-secondary {
@@ -2920,7 +2931,7 @@ html[lang="uk"] #checkup-page [data-title-art] span {
 }
 .manager-booking {
   display: grid;
-  gap: 16px;
+  gap: 8px;
 }
 .manager-booking .button {
   width: 100%;
@@ -3154,12 +3165,23 @@ html[lang="uk"] .consultation-title-art span {
 
 @media(max-width:760px) { #materials-page .materials-hero { background-image: linear-gradient(90deg, rgba(23,17,13,.79), rgba(23,17,13,.65)), url("img/philosophy-background.webp"); background-position:center; } #materials-page .materials-hero .section-heading { grid-template-columns:1fr; } #materials-page .materials-hero-description { padding-left:16px; } #materials-page .material-card { grid-template-columns:1fr; gap:32px; } #materials-page .material-cover img { max-width:300px; } #materials-page .material-content h2 { font-size:clamp(40px,10vw,56px); } #materials-page .material-downloads .button { width:100%; } }
 
-.telegram-booking-form {display:grid;gap:14px;width:100%;margin:12px 0 18px;}
+.telegram-booking-form {display:grid;gap:12px;width:100%;margin:8px 0 4px;}
 .telegram-booking-form label {display:grid;gap:6px;font-size:13px;}
-.telegram-booking-form input:not([type=checkbox]), .telegram-booking-form select {width:100%;min-height:46px;padding:12px;border:1px solid var(--color-line);background:var(--color-white);color:var(--color-text);font:inherit;border-radius:0;}
+.telegram-booking-form input:not([type=checkbox]), .telegram-booking-form select {width:100%;min-height:46px;padding:12px;border:1px solid var(--color-line);background:var(--color-white);color:var(--color-text);font:inherit;font-size:16px;border-radius:0;}
 .telegram-booking-form .booking-consent {display:flex;align-items:flex-start;gap:8px;line-height:1.5;}
 .booking-consent a {text-decoration:underline;}
 .booking-consent input {margin-top:3px;accent-color:var(--color-accent-dark);}
 .booking-status {font-size:13px;line-height:1.5;}
 .booking-status:empty {display:none;}
 .telegram-booking-form button:disabled {opacity:.6;cursor:wait;}
+
+.booking-thanks { display:grid; justify-items:center; gap:18px; text-align:center; padding:clamp(24px,5vw,48px); background:var(--color-bg); border:1px solid var(--color-line); outline:none; }
+.booking-thanks-mark { display:grid; place-items:center; width:72px; height:72px; background:var(--color-accent); color:var(--color-text); }
+.booking-thanks-mark svg { width:48px; height:48px; }
+.booking-thanks h3 { font:400 clamp(32px,5vw,48px)/1.08 var(--font-display); margin:0; }
+.booking-thanks p:not(.section-kicker) { line-height:1.7; max-width:420px; }
+.booking-thanks .button { width:100%; max-width:320px; }
+.flow-dialog:has(.booking-thanks) .flow-heading { text-align:center; padding-bottom:0; }
+.flow-dialog .booking-thanks { border:0; padding-top:12px; }
+.flow-dialog .booking-thanks .section-kicker { display:none; }
+@media(max-width:760px) { .telegram-booking-form input:not([type=checkbox]), .telegram-booking-form select { font-size:16px; } }

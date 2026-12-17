@@ -175,7 +175,15 @@ document.addEventListener('submit', async event => {
     const result = await response.json();
     if (result.success !== true) { status.textContent = tr('Не вдалося надіслати заявку. Напишіть менеджеру напряму.','Не удалось отправить заявку. Напишите менеджеру напрямую.'); return; }
     form.reset();
-    status.textContent = tr('Дякуємо! Заявку надіслано. Менеджер зв’яжеться з вами.','Спасибо! Заявка отправлена. Менеджер свяжется с вами.');
+    const thanks = `<div class="booking-thanks" role="status" tabindex="-1"><span class="booking-thanks-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M12 24l8 8 16-17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="section-kicker">${tr('Заявку отримано','Заявка получена')}</p><h3>${tr('Дякую за вашу довіру!','Спасибо за ваше доверие!')}</h3><p>${tr('Менеджер Оксана зв’яжеться з вами у вибраному месенджері, щоб узгодити деталі зустрічі.','Менеджер Оксана свяжется с вами в выбранном мессенджере, чтобы согласовать детали встречи.')}</p>${form.closest('#booking') ? `<button type="button" class="button button-primary" data-close>${tr('Закрити','Закрыть')}</button>` : ''}</div>`;
+    if (!form.isConnected) return;
+    if (form.closest('#booking')) {
+      renderFlow(tr('Заявку надіслано','Заявка отправлена'),tr('Дякую за вашу довіру!','Спасибо за ваше доверие!'),thanks,'');
+      content.querySelector('.booking-thanks h3').hidden = true;
+    } else {
+      form.outerHTML = thanks;
+      document.querySelector('.booking-thanks')?.focus({preventScroll:true});
+    }
   } catch (_) {
     status.textContent = tr('Не вдалося підтвердити доставку. Уточніть у менеджера, чи отримано заявку.','Не удалось подтвердить доставку. Уточните у менеджера, получена ли заявка.');
   } finally { button.disabled = false; }
